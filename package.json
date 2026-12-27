@@ -5,8 +5,8 @@
   "description": "An unofficial google calendar desktop widget for Windows, Mac and Linux",
   "license": "MIT",
   "devDependencies": {
-    "electron": "^38.0.0",
-    "electron-builder": "^25.0.5",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
     "nodemon": "^3.0.1"
   },
   "dependencies": {
@@ -36,8 +36,10 @@
       "icon": "resources/icon.png"
     },
     "mac": {
-      "category": "p32929.google-calender-widget",
-      "icon": "resources/icon.png"
+      "category": "public.app-category.productivity",
+      "icon": "resources/icon.png",
+      "identity": "-",
+      "hardenedRuntime": false
     },
     "linux": {
       "category": "p32929.google-calender-widget",

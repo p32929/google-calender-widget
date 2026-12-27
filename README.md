@@ -18,7 +18,7 @@ An unofficial Google Calendar widget for your desktop, on Windows, macOS and Lin
 2. **A clean, compact look.** The calendar page is restyled to fit a small widget window, with a dark look that stays easy to read.
 3. **Pick your view from the tray:** Agenda, Day or Year. The widget opens on the view you used last.
 4. **Stays out of the way.** It lives in the tray instead of the taskbar, and remembers where you put it and how big it was.
-5. **Tray menu** to switch views, reload, log out or quit.
+5. **Tray menu** to switch views, reload, log out or quit, and to choose if the widget starts with your computer (Windows and macOS).
 6. **Windows, macOS and Linux** installers from the same code.
 
 ## Install
@@ -52,7 +52,8 @@ npm run dist:linux # build for Linux
 
 1. This is an unofficial app. It is not made or supported by Google.
 2. It shows Google's own Calendar web page inside the widget, so if Google changes that page, the widget's styling may need an update.
-3. The macOS build in the releases is for Apple Silicon Macs.
+3. The macOS build in the releases is for Apple Silicon Macs with macOS 13 or newer.
+4. The macOS build is not checked by Apple, because that needs a paid Apple account. If your Mac refuses to open it the first time, open System Settings, then Privacy & Security, scroll down and click **Open Anyway**.
 
 ## License
 

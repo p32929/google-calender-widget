@@ -6,8 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Tray menu switch **Start with the computer** (Windows and macOS). It stays on for everyone who has it now. The widget no longer turns it back on after you turn it off.
+
+### Fixed
+
+- New users now land on the sign-in page, not on Google's advertising page for Calendar. The same goes for logging out.
+- macOS: the download is now signed as a whole, so its signature is valid. It is still not checked by Apple.
+- macOS: closing the window and opening it again no longer leaves a second, broken tray icon.
+
 ### Changed
 
+- Updated Electron from 38 to 45, which gets security updates. It needs macOS 13 or newer.
 - Docs: README rewritten in plain English, with a new share and support footer and a "You might also like" row of other apps. The hire and sponsor text was removed.
 
 ## [1.1.7] - 2026-09-20

@@ -99,6 +99,41 @@ const getLastView = () => {
     return DEFAULT_VIEW;
 };
 
+// Google sends signed-out users from Calendar to its advertising page. Send them to sign-in instead.
+let signInRedirects = 0;
+const skipAdvertisingPage = (webContents) => {
+    const onNavigate = (event, url) => {
+        const { hostname, pathname } = new URL(url);
+        if (hostname !== 'workspace.google.com' || !pathname.includes('calendar')) return;
+        // Never loop: if sign-in keeps bringing us straight back here, show Google's page
+        if (signInRedirects >= 5) return;
+        signInRedirects++;
+        setTimeout(() => signInRedirects--, 10000);
+        event.preventDefault();
+        const next = encodeURIComponent(CALENDAR_VIEWS[getLastView()]);
+        webContents.loadURL(`${GOOGLE_ACCOUNTS}/ServiceLogin?service=cl&continue=${next}`);
+    };
+    webContents.on('will-redirect', onNavigate);
+    webContents.on('will-navigate', onNavigate);
+};
+
+// "Start with the computer". Electron supports this on Windows and macOS only.
+const canAutoStart = process.platform !== 'linux';
+
+const isAutoStartOn = () => {
+    const settings = app.getLoginItemSettings();
+    // On Windows this also notices when it was turned off in Task Manager
+    return process.platform === 'win32' ? settings.executableWillLaunchAtLogin : settings.openAtLogin;
+};
+
+// Older versions turned this on at every start. Do it once more, then leave it to the user.
+const setAutoStartOnce = () => {
+    const markerPath = path.join(app.getPath('userData'), 'auto-start-set');
+    if (!canAutoStart || existsSync(markerPath)) return;
+    app.setLoginItemSettings({ openAtLogin: true });
+    writeFileSync(markerPath, '');
+};
+
 // Load CSS content once at startup
 const loadCssContent = () => {
     const stylesPath = path.join(
@@ -1161,6 +1196,9 @@ const fixDividerLines = (mainWindow) => {
     });
 }
 
+let isQuitting = false;
+app.on('before-quit', () => { isQuitting = true; });
+
 // modify your existing createWindow() function
 const createWindow = () => {
     // Load CSS content at startup
@@ -1185,6 +1223,19 @@ const createWindow = () => {
             preload: path.join(__dirname, 'preload.js'),
         }
     })
+
+    skipAdvertisingPage(mainWindow.webContents);
+
+    // On a Mac the app stays in the menu bar after closing the window. Hide the window
+    // instead of destroying it, so the tray menu keeps working.
+    if (process.platform === 'darwin') {
+        mainWindow.on('close', (e) => {
+            if (isQuitting) return;
+            e.preventDefault();
+            mainWindow.hide();
+        });
+        app.on('activate', () => mainWindow.show());
+    }
 
     // Load the last selected view or default to AGENDA
     const lastView = getLastView();
@@ -1272,9 +1323,7 @@ const createWindow = () => {
     }
     else {
         mainWindow.setMenu(null)
-        app.setLoginItemSettings({
-            openAtLogin: true,
-        });
+        setAutoStartOnce();
     }
 
     const isSingleInstance = app.requestSingleInstanceLock()
@@ -1295,12 +1344,13 @@ const createWindow = () => {
     createTray(mainWindow)
 }
 
+let tray; // kept here, or the icon can vanish when memory is cleaned up
 const createTray = (mainWindow) => {
     // Load your tray icon image
     const trayIcon = nativeImage.createFromPath(iconPath);
 
     // Create the tray
-    const tray = new Tray(trayIcon);
+    tray = new Tray(trayIcon);
 
     // Create a context menu
     const contextMenu = Menu.buildFromTemplate([
@@ -1354,6 +1404,18 @@ const createTray = (mainWindow) => {
         },
         { type: 'separator' },
         {
+            id: 'autostart',
+            label: 'Start with the computer',
+            type: 'checkbox',
+            visible: canAutoStart,
+            checked: canAutoStart && isAutoStartOn(),
+            click: (item) => {
+                app.setLoginItemSettings({ openAtLogin: item.checked });
+                item.checked = isAutoStartOn();
+            }
+        },
+        { type: 'separator' },
+        {
             label: 'Support this widget ☕', click: () => {
                 shell.openExternal('https://www.buymeacoffee.com/p32929')
             }
@@ -1393,11 +1455,3 @@ app.whenReady().then(() => {
 app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') app.quit()
 })
-
-app.on('activate', () => {
-    // On OS X it's common to re-create a window in the app when the
-    // dock icon is clicked and there are no other windows open.
-    if (BrowserWindow.getAllWindows().length === 0) {
-        createWindow();
-    }
-});
