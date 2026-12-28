@@ -21,6 +21,12 @@ An unofficial Google Calendar widget for your desktop, on Windows, macOS and Lin
 5. **Tray menu** to switch views, reload, log out or quit.
 6. **Windows, macOS and Linux** installers from the same code.
 
+### Want Week and Month view too?
+
+[Calperch](https://p32929.gumroad.com/l/calperch) is my paid calendar app for Windows and Mac. It adds Week and Month view, a light look, keep on top, see-through, snapping to the screen edges and a second Google account. It costs $9 once, with no subscription.
+
+This free widget stays free and keeps everything it has.
+
 ## Install
 
 1. Open the [latest release](https://github.com/p32929/google-calender-widget/releases/latest).
