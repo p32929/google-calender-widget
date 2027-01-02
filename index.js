@@ -1363,6 +1363,11 @@ const createTray = (mainWindow) => {
                 shell.openExternal('https://p32929.github.io/hire/')
             }
         },
+        {
+            label: 'Week and Month view: Calperch', click: () => {
+                shell.openExternal('https://p32929.gumroad.com/l/calperch?utm_source=github&utm_medium=app&utm_campaign=google_calender_widget')
+            }
+        },
         { type: 'separator' },
         {
             label: 'Quit', click: () => {
