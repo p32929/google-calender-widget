@@ -2,6 +2,12 @@
 
 An unofficial Google Calendar widget for your desktop, on Windows, macOS and Linux. Google has no desktop app for Calendar, so checking your day usually means finding the right browser tab. This widget keeps your real calendar in a small window of its own, so your next meeting is always one glance away.
 
+### Want Week and Month view too?
+
+![Calperch showing Month view in light and dark modes](calperch-month.png)
+
+[Calperch](https://p32929.gumroad.com/l/calperch?utm_source=github&utm_medium=readme&utm_campaign=google_calender_widget) is a $9 one-time desktop app for Windows and Mac. It adds Week and Month views, a light look, keep-on-top and see-through options, placement at either screen edge, and support for a second Google account. This free widget stays free.
+
 ## Screenshots
 
 ### Agenda view in dark mode
@@ -20,12 +26,6 @@ An unofficial Google Calendar widget for your desktop, on Windows, macOS and Lin
 4. **Stays out of the way.** It lives in the tray instead of the taskbar, and remembers where you put it and how big it was.
 5. **Tray menu** to switch views, reload, log out or quit.
 6. **Windows, macOS and Linux** installers from the same code.
-
-### Want Week and Month view too?
-
-[Calperch](https://p32929.gumroad.com/l/calperch) is my paid calendar app for Windows and Mac. It adds Week and Month view, a light look, keep on top, see-through, snapping to the screen edges and a second Google account. It costs $9 once, with no subscription.
-
-This free widget stays free and keeps everything it has.
 
 ## Install
 
